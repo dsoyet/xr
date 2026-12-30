@@ -1,0 +1,17 @@
+{
+  "result": "pass",
+  "operator": "AgenticXR_MCP_Server",
+  "can_drive_input": true,
+  "session": "XR_SESSION_STATE_FOCUSED",
+  "trigger": true,
+  "metacam_before": [
+    "F95E59",
+    "01E479",
+    "548BE6"
+  ],
+  "metacam_after": [
+    "00FF01",
+    "00FF01",
+    "00FF01"
+  ]
+}

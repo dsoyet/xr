@@ -4,6 +4,7 @@ mod input;
 mod runtime;
 
 pub use android_activity::AndroidApp;
+pub use input::Controller;
 pub use openxr;
 pub use runtime::run;
 pub use wgpu;
@@ -21,6 +22,9 @@ pub trait Application: Sized {
     /// Opt into an OpenXR Touch controller action before the session begins.
     const RIGHT_TRIGGER: bool = false;
 
+    /// Opt into the full right Touch sample, including the trigger.
+    const RIGHT_CONTROLLER: bool = false;
+
     fn new(gpu: &Gpu<'_>) -> Self;
     /// Record both eyes. The runtime submits the commands when this returns.
     fn render(&mut self, frame: Frame<'_>);
@@ -33,6 +37,7 @@ pub struct Frame<'a> {
     pub views: [openxr::View; 2],
     /// Analog value in 0..=1, absent when disabled or inactive.
     pub right_trigger: Option<f32>,
+    pub controller: Option<Controller>,
     targets: &'a [wgpu::TextureView; 2],
     encoder: &'a mut wgpu::CommandEncoder,
 }

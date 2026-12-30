@@ -32,3 +32,7 @@ The first valid stereo pose places the triangle 1.6 m ahead in LOCAL space. To r
 Run `task test:xr` on CS64 with PowerShell 7.4+, the authorized awake Quest 3 and the installed Meta VR CLI and XR Operator Standalone 207.0.1. Leave the headset stationary. No headset or controller interaction is required. The task builds and installs `com.dsoyet.xr.m0.test`, checks a simulated right Trigger against logs and MetaCam pixels, then releases input, stops the test app and restores temporary settings. Find each run under `dist/xr-<timestamp>/`.
 
 For separate steps use `task build:xr-test` and `task install:xr-test`. Keep `dist/xr-test.apk` local. The layer comes from the installed Meta package under APPDATA. Ordinary `task build` needs no Meta tools.
+
+## Right Touch input
+
+Set Application::RIGHT_CONTROLLER to receive Frame::controller with the synchronized LOCAL aim pose, trigger and squeeze values, A/B and stick axes. The action set is attached once. Unfocused frames or invalid aim return None. RIGHT_TRIGGER alone retains the single-action path. The example opts into the full sample in its Operator build.

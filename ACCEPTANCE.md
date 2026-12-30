@@ -55,3 +55,7 @@ APK SHA-256 `13d38ee29291bd8dccfb9c4e8bbe42eff10fb9e6a7411f53db0056d9647ec158`
 ## Reference review
 
 The implementation was written independently. [wgpu-example](https://github.com/matthewjberger/wgpu-example/tree/0cb88bb) and [na-openxr-wgpu](https://github.com/rust-mobile/rust-android-examples/tree/dfb0b90/na-openxr-wgpu) were technical references only for Android startup and swapchain import because no clear license was found. [bevy_oxr](https://github.com/awtterpip/bevy_oxr/tree/18b64be) and [openxrs](https://github.com/Ralith/openxrs/tree/8da9f5d) carry MIT and Apache-2.0 licenses and informed Vulkan creation and frame ordering. [Meta samples](https://github.com/meta-quest/Meta-OpenXR-SDK/tree/bbed2f2) are under the Oculus SDK License Agreement and were consulted only for Quest manifest conventions. The APK includes the Khronos loader license from its AAR.
+
+## Look M4 Touch, 2026-12-30
+
+CS64 ARM64 Release, workspace Clippy and task test:xr passed. Quest 3 reached FOCUSED. The simulated Trigger toggled the example once, verified against the [MetaCam samples](evidence/look-m4/result.json). [Look input](evidence/look-m4/input.log) records right aim hits on adjacent cells, grip selection, tree toggle and return, stick paging and resizing. Look retains the captures. No physical controller or wearer assessment.

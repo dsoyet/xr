@@ -1,4 +1,4 @@
-use crate::{Application, Frame, Gpu, gpu, input::Trigger};
+use crate::{Application, Frame, Gpu, gpu, input::Input};
 use android_activity::{AndroidApp, MainEvent, PollEvent};
 use anyhow::{Result, ensure};
 use log::info;
@@ -42,8 +42,8 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
     let (session, mut waiter, mut stream) =
         unsafe { instance.create_session::<xr::Vulkan>(system, &binding)? };
     info!("Session created");
-    let trigger = A::RIGHT_TRIGGER
-        .then(|| Trigger::new(&instance, &session))
+    let input = (A::RIGHT_TRIGGER || A::RIGHT_CONTROLLER)
+        .then(|| Input::new(&instance, &session, A::RIGHT_CONTROLLER))
         .transpose()?;
     let space =
         session.create_reference_space(xr::ReferenceSpaceType::LOCAL, xr::Posef::IDENTITY)?;
@@ -95,6 +95,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
         .collect();
     let mut renderer = A::new(&gpu);
     info!("Stereo swapchain {width}x{height}x2");
+    let mut focused = false;
     let mut running = false;
     let mut events = xr::EventDataBuffer::new();
     let mut count = 0u64;
@@ -118,6 +119,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
             match event {
                 xr::Event::SessionStateChanged(e) => {
                     info!("Session {:?}", e.state());
+                    focused = e.state() == xr::SessionState::FOCUSED;
                     match e.state() {
                         xr::SessionState::READY => {
                             session.begin(STEREO)?;
@@ -159,11 +161,10 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
             count = 0;
             continue;
         }
-        let right_trigger = trigger
-            .as_ref()
-            .map(|t| t.value(&session))
-            .transpose()?
-            .flatten();
+        let (right_trigger, controller) = match &input {
+            Some(input) if focused => input.sample(&session, &space, time)?,
+            _ => (None, None),
+        };
         let index = chain.acquire_image()? as usize;
         chain.wait_image(xr::Duration::INFINITE)?;
         let mut encoder = dev.create_command_encoder(&Default::default());
@@ -172,6 +173,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
             predicted_display_time: time,
             views: [views[0], views[1]],
             right_trigger,
+            controller,
             targets: &targets[index],
             encoder: &mut encoder,
         });

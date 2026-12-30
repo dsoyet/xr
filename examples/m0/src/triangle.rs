@@ -22,7 +22,7 @@ fn rotation(view: &xr::View) -> Quat {
 }
 
 impl Application for Triangle {
-    const RIGHT_TRIGGER: bool = cfg!(feature = "xr-operator");
+    const RIGHT_CONTROLLER: bool = cfg!(feature = "xr-operator");
 
     fn new(gpu: &Gpu) -> Self {
         let dev = gpu.device;
@@ -82,6 +82,7 @@ impl Application for Triangle {
             let down = frame.right_trigger.unwrap_or_default() > 0.5;
             if down && !self.trigger_down {
                 self.green = !self.green;
+                log::info!("Touch {:?}", frame.controller);
                 log::info!("Right trigger pressed, green={}", self.green);
             }
             self.trigger_down = down;

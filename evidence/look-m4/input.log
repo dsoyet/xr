@@ -1,0 +1,14 @@
+12-30 18:04:15.169 16719 16741 I LookXR  : look_xr::grid: Scan path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files entries=5
+12-30 18:04:31.600 16719 16741 I LookXR  : look_xr::grid: Hit x=404.2 y=240.1 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png grip=false
+12-30 18:04:44.975 16719 16741 I LookXR  : look_xr::app::controls: Back
+12-30 18:04:45.739 16719 16741 I LookXR  : look_xr::grid: Hit x=404.3 y=240.4 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png grip=true
+12-30 18:04:46.294 16719 16741 I LookXR  : look_xr::grid: Hit x=1044.3 y=240.2 index=1 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/1.png grip=true
+12-30 18:04:54.823 16719 16741 I LookXR  : look_xr::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=2 tree=true
+12-30 18:04:54.963 16719 16741 I LookXR  : look_xr::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=0 visible=4 selected=2 tree=true
+12-30 18:05:06.780 16719 16741 I LookXR  : look_xr::app::controls: Back
+12-30 18:05:07.225 16719 16741 I LookXR  : look_xr::app::controls: Back
+12-30 18:05:07.669 16719 16741 I LookXR  : look_xr::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=1 selected=0 tree=false
+12-30 18:05:09.031 16719 16741 I LookXR  : look_xr::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=5 selected=0 tree=false
+12-30 18:05:09.766 16719 16741 I LookXR  : look_xr::grid: Hit x=244.5 y=360.4 index=4 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4-docs grip=false
+12-30 18:05:09.782 16719 16741 I LookXR  : look_xr::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=4 page=0 visible=5 selected=0 tree=false
+12-30 18:05:11.127 16719 16741 I LookXR  : look_xr::grid: Hit x=244.5 y=120.3 index=0 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png grip=false
