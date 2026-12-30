@@ -8,7 +8,11 @@ import time
 import uuid
 from pathlib import Path
 
-_MODELS = {"0708488005901540": "25053RP5CC", "47301e5": "25053RT47C"}
+_MODELS = {
+    "0708488005901540": "25053RP5CC",
+    "47301e5": "25053RT47C",
+    "DQPV6LCYU88PZPSW": "25060RK16C",
+}
 _STORAGE = "MANAGE_EXTERNAL_STORAGE"
 
 
@@ -64,6 +68,12 @@ class Device:
         if _MODELS.get(self.physical) != self.model or sdk != "35":
             raise RuntimeError("Expected an authorized Android 15 phone or tablet")
 
+        if self.model == "25060RK16C" and (
+            self.adb("shell", "getprop", "ro.product.device") != "dali"
+            or self.adb("shell", "getprop", "ro.soc.model") != "MT6991"
+        ):
+            raise RuntimeError("Unexpected K80 Ultra identity")
+
     def adb(self, *args, timeout=15) -> str:
         operation = args[0] if args[0] != "shell" else args[1].split()[0]
         if operation == "su" and "pm install " in args[1]:
@@ -99,11 +109,20 @@ class Device:
             raise RuntimeError("Storage AppOp did not become effective")
         return "root"
 
-    def install(self, apk: Path, package: str, *, test: bool = False) -> dict:
+    def install(
+        self, apk: Path, package: str, *, test: bool = False, authorize: bool = True
+    ) -> dict:
         start = time.monotonic()
         _check_manifest(apk, package)
         if self.adb("shell", "getprop", "ro.serialno") != self.physical:
             raise RuntimeError("Device identity changed")
+        if not authorize and (
+            not test
+            or not package.endswith(".test")
+            or f"package:{package}"
+            in self.adb("shell", "pm", "list", "packages", package).splitlines()
+        ):
+            raise RuntimeError("Only a fresh test package may skip preauthorization")
         identity = self.adb("shell", "su -c id")
         if not re.match(r"^uid=0(?:\(|\s|$)", identity):
             raise RuntimeError("Root preflight did not return uid=0")
@@ -123,7 +142,7 @@ class Device:
         finally:
             self.adb("shell", f"rm -f {remote} && {absent}")
 
-        storage = self._authorize(package)
+        storage = self._authorize(package) if authorize else "skipped"
         return {
             "model": self.model,
             "root_uid": 0,
