@@ -1,0 +1,65 @@
+{
+  "method": "MetaCam, on-host aggregate comparison only. MR frames discarded.",
+  "columns": [
+    "projection",
+    "quad",
+    "passthrough"
+  ],
+  "transitions": [
+    [
+      "false",
+      "true",
+      "false"
+    ],
+    [
+      "false",
+      "true",
+      "true"
+    ],
+    [
+      "true",
+      "false",
+      "true"
+    ],
+    [
+      "true",
+      "false",
+      "false"
+    ],
+    [
+      "false",
+      "true",
+      "false"
+    ],
+    [
+      "false",
+      "true",
+      "true"
+    ],
+    [
+      "false",
+      "true",
+      "false"
+    ]
+  ],
+  "starts": 2,
+  "releases": 2,
+  "screen": {
+    "grid": {
+      "nonblack_top_band": false,
+      "ui_mean_abs_delta_from_grid": 0.0
+    },
+    "mr": {
+      "nonblack_top_band": true,
+      "ui_mean_abs_delta_from_grid": 10.12
+    },
+    "mr-image": {
+      "nonblack_top_band": true,
+      "ui_mean_abs_delta_from_grid": 102.43
+    },
+    "restored": {
+      "nonblack_top_band": true,
+      "ui_mean_abs_delta_from_grid": 9.38
+    }
+  }
+}

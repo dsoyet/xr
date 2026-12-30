@@ -184,12 +184,12 @@ pub fn connect(
 }
 
 // The runtime owns these images. Drop all views and drain wgpu before destroying the swapchain.
-pub unsafe fn import(
+pub unsafe fn import<const N: usize>(
     dev: &wgpu::Device,
     image: u64,
     size: wgpu::Extent3d,
     format: wgpu::TextureFormat,
-) -> [wgpu::TextureView; 2] {
+) -> [wgpu::TextureView; N] {
     let dimension = wgpu::TextureDimension::D2;
     let texture = unsafe {
         let hal = dev.as_hal::<vulkan::Api>().unwrap();

@@ -63,3 +63,9 @@ CS64 ARM64 Release, workspace Clippy and task test:xr passed. Quest 3 reached FO
 ## M6 and M7 integration, 2026-12-30
 
 ARM64 workspace Clippy and Release example passed on CS64. The Android-only library has no host unit test suite. Quest 3 exposed AHB, FOREIGN and samplerYcbcrConversion on the session device. Look and Gallery drew two 1680 × 1760 layers through the runtime-owned wgpu encoder. [Predicted stereo poses, FOVs and submissions](evidence/look-m6/stereo.log) cover static projection, ordinary video and SBS. Look retains the paired compositor images. Automated tests establish eye routing, with no wearer or physical head movement assessment.
+
+## Look M11 and M12 integration, 2026-12-30
+
+CS64 built the original M0 release example and passed Android workspace Clippy with all features. The [Look Quad trace](evidence/look-m11/quad.log) shows a Quest 3 runtime limit of 8192×8192 and 32 layers, a three-image 1280×960 RGBA8 sRGB swapchain with a mutable UNORM render view, and 1680×1760 stereo views. After loading, the update count stayed at four across frames 180–1080. Look retained the same Vulkan device and queue. The previous projection-only API still builds.
+
+The [MR trace](evidence/look-m12/layers.log) and [state sequence](evidence/look-m12/result.json) show extension and system support, two starts and releases, Quad with passthrough, flat video with passthrough, VR180 without passthrough and restoration on return. Right thumbstick presses came from Meta XR Operator. Look holds the MetaCam VR captures. MR evidence is aggregate only. No room images, wearer assessment, unsupported-device test or physical display timing.

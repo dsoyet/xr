@@ -9,6 +9,7 @@ pub struct Controller {
     pub a: bool,
     pub b: bool,
     pub stick: [f32; 2],
+    pub stick_click: bool,
 }
 
 pub struct Input {
@@ -23,6 +24,7 @@ struct Touch {
     a: xr::Action<bool>,
     b: xr::Action<bool>,
     stick: xr::Action<xr::Vector2f>,
+    stick_click: xr::Action<bool>,
 }
 
 impl Input {
@@ -42,12 +44,14 @@ impl Input {
             let a = set.create_action("a", "A", &[])?;
             let b = set.create_action("b", "B", &[])?;
             let stick = set.create_action("stick", "Right stick", &[])?;
+            let stick_click = set.create_action("stick_click", "Right stick click", &[])?;
             bindings.extend([
                 xr::Binding::new(&aim, path("aim/pose")?),
                 xr::Binding::new(&grip, path("squeeze/value")?),
                 xr::Binding::new(&a, path("a/click")?),
                 xr::Binding::new(&b, path("b/click")?),
                 xr::Binding::new(&stick, path("thumbstick")?),
+                xr::Binding::new(&stick_click, path("thumbstick/click")?),
             ]);
             instance.suggest_interaction_profile_bindings(profile, &bindings)?;
             let space = aim.create_space(session, xr::Path::NULL, xr::Posef::IDENTITY)?;
@@ -58,6 +62,7 @@ impl Input {
                 a,
                 b,
                 stick,
+                stick_click,
             })
         } else {
             instance.suggest_interaction_profile_bindings(profile, &bindings)?;
@@ -112,6 +117,7 @@ impl Input {
                 },
                 a: button(&t.a)?,
                 b: button(&t.b)?,
+                stick_click: button(&t.stick_click)?,
                 stick: if stick.is_active {
                     [stick.current_state.x, stick.current_state.y]
                 } else {

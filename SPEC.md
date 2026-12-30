@@ -40,3 +40,7 @@
 
 ## Look M4 / M6 扩展
 在 M1 API 上按应用选择启用 Touch 输入。一次同步后按预测显示时间返回 LOCAL Aim Pose、Trigger、Grip、按钮及摇杆。无效追踪和失焦不沿用旧值。保留 M0 及 RIGHT_TRIGGER 接口、原有设备和帧循环所有权。为 M6 可选启用设备支持的 Android 外部硬件缓冲区、外部同步与 YCbCr 采样能力，仅使用原有 Vulkan 设备及队列，能力缺失须明确报告。wgpu 31.0.1。通过 Release、Clippy、原有示例及 Look 真机操作验证输入和双眼渲染。外部图像路径另以真实解码缓冲区和同步证据验收，未验证不作通过声明。
+
+## M11、M12 空间合成接口
+保留 wgpu 31.0.1、单 Vulkan Device/Queue、原有 Application、Projection、Session 与帧循环。Application 可选声明 QUAD_EXTENT 和 PASSTHROUGH。Gpu 公布运行时验证过的 Quad 像素尺寸及 sRGB 格式，Frame::quad 接受 LOCAL 姿态、米制尺寸、脏标记与限时绘制回调。运行库负责尺寸和格式协商、获取等待、提交释放、GPU 同步与静态图像复用。按需组合 Projection、Quad，原有双眼应用无需迁移。
+Frame::set_passthrough 请求背景，默认关闭。查询 XR_FB_passthrough 扩展及系统能力，支持创建、启停、恢复和销毁，失败回退 VR。以透视、透明背景 Projection、Quad 的顺序合成，输入增加右摇杆按压。禁止原始相机访问。用原有示例、Release、Clippy、Look 真机日志及 MetaCam、Operator 核对实际图层和格式、静态复用、交互、MR 开关、VR180 切换恢复和资源释放。截图不证明光学质量或受隐私限制的环境画面。

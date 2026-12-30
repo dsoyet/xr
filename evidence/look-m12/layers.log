@@ -1,0 +1,74 @@
+12-30 18:56:53.313 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough extension=true supported=true
+12-30 18:56:53.417 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=1 CompositionLayerPassthroughFB=false
+12-30 18:56:55.943 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=4 CompositionLayerPassthroughFB=false
+12-30 18:57:10.014 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Document zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=0
+12-30 18:57:10.027 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 18:57:10.375 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-33.0,-33.5) page=0 labels=0 quads=1
+12-30 18:57:10.834 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-33.1,-33.6) page=0 labels=0 quads=1
+12-30 18:57:10.847 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-33.0,-33.6) page=0 labels=0 quads=1
+12-30 18:57:10.874 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-33.0,-33.5) page=0 labels=0 quads=1
+12-30 18:57:10.901 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-33.1,-33.5) page=0 labels=0 quads=1
+12-30 18:57:10.915 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-33.2,-33.5) page=0 labels=0 quads=1
+12-30 18:57:10.929 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.7,-148.7) page=0 labels=0 quads=1
+12-30 18:57:10.943 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.6,-148.7) page=0 labels=0 quads=1
+12-30 18:57:10.944 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=29 CompositionLayerPassthroughFB=false
+12-30 18:57:10.957 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.7,-148.7) page=0 labels=0 quads=1
+12-30 18:57:10.971 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.6,-148.6) page=0 labels=0 quads=1
+12-30 18:57:10.985 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.5,-148.6) page=0 labels=0 quads=1
+12-30 18:57:10.998 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.5,-148.7) page=0 labels=0 quads=1
+12-30 18:57:11.026 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.5,-148.8) page=0 labels=0 quads=1
+12-30 18:57:11.040 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.5,-148.7) page=0 labels=0 quads=1
+12-30 18:57:11.054 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.6,-148.7) page=0 labels=0 quads=1
+12-30 18:57:11.068 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.6,-148.8) page=0 labels=0 quads=1
+12-30 18:57:11.082 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.6,-148.7) page=0 labels=0 quads=1
+12-30 18:57:13.446 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=66 CompositionLayerPassthroughFB=false
+12-30 18:57:13.486 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1.14 offset=(-250.6,-148.7) page=0 labels=0 quads=1
+12-30 18:57:15.945 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=83 CompositionLayerPassthroughFB=false
+12-30 18:57:18.445 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=92 CompositionLayerPassthroughFB=false
+12-30 18:57:20.945 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=104 CompositionLayerPassthroughFB=false
+12-30 18:57:23.445 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=108 CompositionLayerPassthroughFB=false
+12-30 18:57:25.945 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=118 CompositionLayerPassthroughFB=false
+12-30 18:57:30.946 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=138 CompositionLayerPassthroughFB=false
+12-30 18:57:33.445 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=153 CompositionLayerPassthroughFB=false
+12-30 18:57:38.445 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=171 CompositionLayerPassthroughFB=false
+12-30 18:57:40.945 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=196 CompositionLayerPassthroughFB=false
+12-30 18:57:43.445 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=200 CompositionLayerPassthroughFB=false
+12-30 18:57:48.459 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=214 CompositionLayerPassthroughFB=false
+12-30 18:57:50.958 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=248 CompositionLayerPassthroughFB=false
+12-30 18:57:53.459 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=274 CompositionLayerPassthroughFB=false
+12-30 18:57:55.959 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=278 CompositionLayerPassthroughFB=false
+12-30 18:57:58.459 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=286 CompositionLayerPassthroughFB=false
+12-30 18:58:10.959 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=313 CompositionLayerPassthroughFB=false
+12-30 18:58:11.722 13424 13456 I LookXR  : look_xr::shared::app::controls: MR requested=true
+12-30 18:58:11.726 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough started, reconstruction layer resumed
+12-30 18:58:11.726 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=326 CompositionLayerPassthroughFB=true
+12-30 18:58:13.458 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=355 CompositionLayerPassthroughFB=true
+12-30 18:58:15.958 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=357 CompositionLayerPassthroughFB=true
+12-30 18:58:18.458 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=361 CompositionLayerPassthroughFB=true
+12-30 18:58:20.958 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=365 CompositionLayerPassthroughFB=true
+12-30 18:58:23.458 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=385 CompositionLayerPassthroughFB=true
+12-30 18:58:23.832 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Document zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=0
+12-30 18:58:23.845 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 18:58:25.958 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=387 CompositionLayerPassthroughFB=true
+12-30 18:58:26.930 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 18:58:28.458 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=390 CompositionLayerPassthroughFB=true
+12-30 18:58:28.527 13424 13456 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/0.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 18:58:30.958 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=397 CompositionLayerPassthroughFB=true
+12-30 18:58:40.874 13424 13456 I LookXR  : look_xr::shared::platform: Video open /storage/emulated/0/Android/data/com.dsoyet.look.test/files/3.mp4
+12-30 18:58:40.989 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=false quad_updates=400 CompositionLayerPassthroughFB=true
+12-30 18:58:42.011 13424 13456 I LookXR  : look_xr::shared::app::controls: VR180 enabled=true
+12-30 18:58:42.014 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough paused
+12-30 18:58:42.014 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough released
+12-30 18:58:42.014 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=true CompositionLayerQuad=false quad_updates=400 CompositionLayerPassthroughFB=false
+12-30 18:58:51.766 13424 13456 I LookXR  : look_xr::shared::platform: Video terminal Ended
+12-30 18:58:51.781 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=401 CompositionLayerPassthroughFB=false
+12-30 18:58:51.788 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough started, reconstruction layer resumed
+12-30 18:58:51.788 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=401 CompositionLayerPassthroughFB=true
+12-30 18:58:53.555 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=411 CompositionLayerPassthroughFB=true
+12-30 18:58:56.056 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=432 CompositionLayerPassthroughFB=true
+12-30 18:58:58.555 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=453 CompositionLayerPassthroughFB=true
+12-30 18:59:01.055 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=471 CompositionLayerPassthroughFB=true
+12-30 18:59:02.694 13424 13456 I LookXR  : look_xr::shared::app::controls: MR requested=false
+12-30 18:59:02.694 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough paused
+12-30 18:59:02.694 13424 13456 I LookXR  : xr_runtime::passthrough: Passthrough released
+12-30 18:59:02.695 13424 13456 I LookXR  : xr_runtime::runtime: Submitted CompositionLayerProjection=false CompositionLayerQuad=true quad_updates=479 CompositionLayerPassthroughFB=false
