@@ -7,6 +7,7 @@ use wgpu_hal::vulkan;
 pub fn connect(
     xr: &xr::Instance,
     system: xr::SystemId,
+    name: &str,
 ) -> Result<(wgpu::Device, wgpu::Queue, xr::vulkan::SessionCreateInfo)> {
     let requirements = xr.graphics_requirements::<xr::Vulkan>(system)?;
     ensure!(
@@ -25,8 +26,9 @@ pub fn connect(
         >(entry.static_fn().get_instance_proc_addr);
         let exts = vulkan::Instance::desired_extensions(&entry, version, flags)?;
         let names: Vec<_> = exts.iter().map(|s| s.as_ptr()).collect();
+        let name = std::ffi::CString::new(name)?;
         let app = vk::ApplicationInfo::default()
-            .application_name(c"XR M0")
+            .application_name(&name)
             .api_version(version);
         let info = vk::InstanceCreateInfo::default()
             .application_info(&app)
@@ -34,17 +36,7 @@ pub fn connect(
         let instance = xr
             .create_vulkan_instance(system, proc_addr, (&raw const info).cast())?
             .map_err(vk::Result::from_raw)?;
-        let physical_device = xr.vulkan_graphics_device(system, instance)?;
-        let physical = vk::PhysicalDevice::from_raw(physical_device as _);
         let raw = ash::Instance::load(entry.static_fn(), vk::Instance::from_raw(instance as _));
-        let family = raw
-            .get_physical_device_queue_family_properties(physical)
-            .iter()
-            .position(|q| {
-                q.queue_flags
-                    .contains(vk::QueueFlags::GRAPHICS | vk::QueueFlags::COMPUTE)
-            })
-            .context("No graphics queue")? as u32;
         let hal = vulkan::Instance::from_raw(
             entry,
             raw,
@@ -59,6 +51,18 @@ pub fn connect(
             None,
             None,
         )?;
+        let physical_device = xr.vulkan_graphics_device(system, instance)?;
+        let physical = vk::PhysicalDevice::from_raw(physical_device as _);
+        let family = hal
+            .shared_instance()
+            .raw_instance()
+            .get_physical_device_queue_family_properties(physical)
+            .iter()
+            .position(|q| {
+                q.queue_flags
+                    .contains(vk::QueueFlags::GRAPHICS | vk::QueueFlags::COMPUTE)
+            })
+            .context("No graphics queue")? as u32;
         let exposed = hal
             .expose_adapter(physical)
             .context("XR GPU unsupported by wgpu")?;

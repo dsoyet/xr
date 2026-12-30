@@ -1,16 +1,17 @@
 use glam::{Mat4, Quat, Vec3};
-use openxr as xr;
-use wgpu::*;
+use xr_runtime::{Application, Frame, Gpu, openxr as xr, wgpu::*};
 
 pub struct Triangle {
     #[cfg(feature = "xr-operator")]
-    pub green: bool,
+    green: bool,
+    #[cfg(feature = "xr-operator")]
+    trigger_down: bool,
     pipeline: RenderPipeline,
     eyes: [(Buffer, BindGroup); 2],
     anchor: Option<Mat4>,
 }
 
-pub fn position(view: &xr::View) -> Vec3 {
+fn position(view: &xr::View) -> Vec3 {
     let p = view.pose.position;
     Vec3::new(p.x, p.y, p.z)
 }
@@ -20,8 +21,11 @@ fn rotation(view: &xr::View) -> Quat {
     Quat::from_xyzw(q.x, q.y, q.z, q.w)
 }
 
-impl Triangle {
-    pub fn new(dev: &Device, format: TextureFormat) -> Self {
+impl Application for Triangle {
+    const RIGHT_TRIGGER: bool = cfg!(feature = "xr-operator");
+
+    fn new(gpu: &Gpu) -> Self {
+        let dev = gpu.device;
         let shader = dev.create_shader_module(include_wgsl!("triangle.wgsl"));
         let pipeline = dev.create_render_pipeline(&RenderPipelineDescriptor {
             label: None,
@@ -39,7 +43,7 @@ impl Triangle {
                 module: &shader,
                 entry_point: Some("fs"),
                 compilation_options: Default::default(),
-                targets: &[Some(format.into())],
+                targets: &[Some(gpu.format.into())],
             }),
             multiview_mask: None,
             cache: None,
@@ -64,19 +68,25 @@ impl Triangle {
         Self {
             #[cfg(feature = "xr-operator")]
             green: false,
+            #[cfg(feature = "xr-operator")]
+            trigger_down: false,
             pipeline,
             eyes,
             anchor: None,
         }
     }
 
-    pub fn draw(
-        &mut self,
-        dev: &Device,
-        queue: &Queue,
-        targets: &[TextureView; 2],
-        views: &[xr::View],
-    ) {
+    fn render(&mut self, mut frame: Frame) {
+        #[cfg(feature = "xr-operator")]
+        {
+            let down = frame.right_trigger.unwrap_or_default() > 0.5;
+            if down && !self.trigger_down {
+                self.green = !self.green;
+                log::info!("Right trigger pressed, green={}", self.green);
+            }
+            self.trigger_down = down;
+        }
+        let views = frame.views;
         // Freeze the initial binocular midpoint and direction in LOCAL space.
         let model = *self.anchor.get_or_insert_with(|| {
             Mat4::from_rotation_translation(
@@ -84,7 +94,6 @@ impl Triangle {
                 (position(&views[0]) + position(&views[1])) * 0.5,
             )
         });
-        let mut encoder = dev.create_command_encoder(&Default::default());
         for (i, view) in views.iter().enumerate() {
             let f = view.fov;
             let n = 0.05;
@@ -99,23 +108,12 @@ impl Triangle {
             let eye = Mat4::from_rotation_translation(rotation(view), position(view));
             let matrix = projection * eye.inverse() * model;
             let (buffer, group) = &self.eyes[i];
-            queue.write_buffer(
+            frame.gpu.queue.write_buffer(
                 buffer,
                 0,
                 matrix.to_cols_array().map(f32::to_ne_bytes).as_flattened(),
             );
-            let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
-                color_attachments: &[Some(RenderPassColorAttachment {
-                    view: &targets[i],
-                    resolve_target: None,
-                    depth_slice: None,
-                    ops: Operations {
-                        load: LoadOp::Clear(Color::BLACK),
-                        store: StoreOp::Store,
-                    },
-                })],
-                ..Default::default()
-            });
+            let mut pass = frame.begin_eye(i, Color::BLACK);
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, group, &[]);
             #[cfg(feature = "xr-operator")]
@@ -124,6 +122,5 @@ impl Triangle {
             let first = 0;
             pass.draw(0..3, first..first + 1);
         }
-        queue.submit([encoder.finish()]);
     }
 }

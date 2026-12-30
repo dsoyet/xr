@@ -1401,18 +1401,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "xr_m0"
+name = "xr-runtime"
 version = "0.1.0"
 dependencies = [
  "android-activity",
- "android_logger",
  "anyhow",
  "ash",
- "glam",
  "log",
  "openxr",
  "wgpu",
  "wgpu-hal",
+]
+
+[[package]]
+name = "xr_m0"
+version = "0.1.0"
+dependencies = [
+ "android_logger",
+ "glam",
+ "log",
+ "xr-runtime",
 ]
 
 [[package]]

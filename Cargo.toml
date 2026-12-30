@@ -1,20 +1,16 @@
+[workspace]
+members = ["examples/m0"]
+resolver = "3"
+
 [package]
-name = "xr_m0"
+name = "xr-runtime"
 version = "0.1.0"
 edition = "2024"
 
-[lib]
-crate-type = ["cdylib"]
-
-[features]
-xr-operator = []
-
 [dependencies]
 android-activity = { version = "0.6", features = ["native-activity"] }
-android_logger = "0.15"
 anyhow = "1"
 ash = "0.38"
-glam = "0.33"
 log = "0.4"
 openxr = "0.23"
 wgpu = { version = "31", default-features = false, features = ["std", "vulkan", "wgsl"] }

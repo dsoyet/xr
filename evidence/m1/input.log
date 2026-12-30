@@ -1,0 +1,2 @@
+12-30 17:16:58.340 29903 29949 I AgenticXR: [90m2026-12-30 17:16:58[0m [MetaXROperator] [32m[INFO][0m Successfully set controller input: hand=right, component=Trigger, value=1.000000
+12-30 17:16:58.354 29903 29924 I XRM0    : xr_m0::triangle: Right trigger pressed, green=true

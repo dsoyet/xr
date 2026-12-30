@@ -1,3 +1,18 @@
+# M1 runtime extraction
+
+Passed unattended on CS64 and Quest 3 on 2026-12-30.
+
+| Check | Evidence |
+|---|---|
+| Library and example | `task build` compiled `xr-runtime` and the separate `xr_m0` cdylib for aarch64-linux-android in release mode. Only local package entries changed in Cargo.lock. |
+| Normal app | `task install` returned Success and `task run` returned ok for com.dsoyet.xr.m0. The runtime logged session focus in PID 29284. [MetaCam capture](evidence/m1/normal.png) shows the colored triangle drawn by the example using the public eye passes. |
+| Isolation | The normal APK contained only libxr_m0.so and libopenxr_loader.so under lib/. No layer JSON, INTERNET permission, experimental feature or Operator ELF dependency was present. |
+| Operator regression | `task test:xr` passed. The [log](evidence/m1/input.log) shows the simulated right Trigger followed by one green transition in xr_m0::triangle. All three [sampled colors](evidence/m1/result.json) changed to #00FF01. The test released the input devices and cleaned up its forward and temporary setting. |
+
+[Before Trigger](evidence/m1/before.png) · [After Trigger](evidence/m1/after.png)
+
+Earlier milestone results below are historical. M1 did not repeat physical tracking, stereo, sustained rendering or restart checks.
+
 # Quest 3 M0.1 unattended input acceptance
 
 Passed on CS64 on 2026-12-30 using `task test:xr`, Meta VR CLI 1.12.1.48.12 and Meta XR Operator Standalone 207.0.1. No wearer or manual controller input was required.

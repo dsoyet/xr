@@ -1,25 +1,39 @@
-# XR M0 — Quest 3 native rendering
+# XR M0 — Quest 3 原生渲染
 
-Build on CS64 with stable Rust for aarch64-linux-android. Run standalone on a stock developer-mode Quest 3 without root or streaming. This milestone establishes the smallest working base for future Rust XR applications. Leave Look unchanged.
+在 CS64 上使用稳定版 Rust，面向 `aarch64-linux-android` 构建。在开启开发者模式、保持原厂系统的 Quest 3 上独立运行，无需 Root 或串流。本阶段为后续 Rust XR 应用建立最小可用基础。保持 Look 不变。
 
-Use android-activity NativeActivity, the Android NDK, a packaged Android OpenXR loader, openxrs, wgpu with wgpu-hal Vulkan interop, ash only for necessary Vulkan interfaces, and WGSL. Prefer compatible stable releases and lock dependencies. No engines, application frameworks, or UI libraries.
+使用 android-activity 的 NativeActivity、Android NDK、随 APK 打包的 Android OpenXR 加载器、openxrs、通过 wgpu-hal 与 Vulkan 互操作的 wgpu，以及 WGSL。ash 仅用于必要的 Vulkan 接口。优先选用相互兼容的稳定版本并锁定依赖。不引入引擎、应用框架或界面库。
 
-Render one colored triangle against black, initially ahead of the viewer and fixed in 3D space. Track head motion and render both eyes with their predicted poses and asymmetric fields of view. Synchronize image ownership and frame submission with OpenXR. No menus, text, controllers or other scene content.
+在黑色背景上绘制一个彩色三角形。初始位置在用户正前方，固定于三维空间中。追踪头部运动，使用双眼各自的预测姿态和非对称视场角渲染。与 OpenXR 同步图像所有权和帧提交。不添加菜单、文字、手柄交互或其他场景内容。
 
-Provide task build, install, run and logs for release APK packaging, ADB deployment, launch and diagnostics. Keep build products out of Git. Document prerequisites and commands in README.md.
+提供 `task build`、`task install`、`task run` 和 `task logs`，分别用于发布版 APK 打包、ADB 部署、启动和诊断。构建产物不纳入 Git。在 README.md 中说明前置条件和命令。
 
-Record in ACCEPTANCE.md the release build, install, session creation, hardware Vulkan rendering through wgpu, stereo and head tracking, at least ten seconds of continuous rendering without crashes or serious Vulkan/OpenXR errors, and one exit and relaunch. Prefer logs and headset capture. Leave the application running for one wearer check if automatic evidence cannot establish binocular appearance. No performance, endurance or portability work.
+在 ACCEPTANCE.md 中记录发布版构建、安装、会话创建、通过 wgpu 进行 Vulkan 硬件渲染、双眼显示和头部追踪、至少连续渲染 10 秒且无崩溃或严重 Vulkan/OpenXR 错误，以及一次退出并重新启动。优先使用日志和头显截图。如果自动化证据无法确认双眼显示效果，保留应用运行状态，供佩戴者确认一次。不开展性能、耐久性或移植工作。
 
-## Standing GUI acceptance policy
+## 长期 GUI 验收原则
 
-Use ADB, Meta VR CLI and Meta XR Operator together for unattended acceptance of all routine GUI development, rendering regressions and input interactions on a physical Quest 3. Require no wearer or manual controller operation. Use ADB for device checks, APK installation, start/stop, logcat and local forwarding. Use Meta VR CLI for application state, captures, performance data when requested and evidence. Prefer `metavr capture screenshot --method metacam -o <output.png>`. Use Meta XR Operator for OpenXR session state, controller pose queries and simulation, Trigger, Grip, Button and Thumbstick simulation and spatial interactions.
+后续所有常规 GUI 开发、渲染回归及输入交互统一在 Quest 3 真机上结合 ADB、Meta VR CLI 和 Meta XR Operator 进行无人值守自动验收。无需用户佩戴头显或手动操作手柄。
 
-Do not require capture methods that prompt inside the headset. Document any genuine authorization blocker and leave the affected check unpassed. Never bypass consent. Simulated controller input does not verify physical head movement. Quest follows the physical headset and cannot arbitrarily override its pose. Defer simulator and deterministic head-motion tests.
+- ADB 负责设备检查、APK 安装、应用启停、logcat 采集和本地端口转发。
+- Meta VR CLI 负责应用状态查询、截图、按要求采集性能数据及收集验收证据。截图优先使用 `metavr capture screenshot --method metacam -o <output.png>`。
+- Meta XR Operator 负责 OpenXR 会话状态查询、手柄姿态查询和模拟、扳机（Trigger）、握把（Grip）、按键（Button）、摇杆（Thumbstick）输入模拟及空间交互。
 
-## M0.1 — Operator integration
+不将需要头显内确认的捕获方式作为前置条件。确实遇到授权阻塞时，记录限制并将受影响的检查保留为未通过。不得绕过授权。模拟手柄输入不能验证真实头部运动。Quest 跟随物理头显，无法任意覆盖头显姿态。模拟器及确定性头部运动测试留待后续。
 
-Keep normal builds free of Operator code, layer assets, permissions and runtime dependencies. Provide an isolated xr-operator test build using the installed Standalone ARM64 library and implicit layer JSON, with the required Android network permission and optional experimental feature. Never commit Meta binaries. Only the test build handles an OpenXR trigger to change the triangle color. Keep the rendering architecture and normal scene unchanged.
+## M0.1 — 集成 Operator
 
-Provide task build:xr-test, install:xr-test and test:xr on CS64. Target Quest 3 serial 2G0YC5ZHB902K7. Reuse installed tools. Preserve existing ADB work, keys, sleep settings, root status and global SDK configuration. Do not run device testing setup or routinely reboot. Restore temporary experimental settings and remove only forwards created by the test, including on failure.
+普通构建不得包含 Operator 代码、层资源、相关权限及运行时依赖。提供隔离的 `xr-operator` 测试构建，使用已安装的独立版 ARM64 库及隐式 API 层 JSON 清单，声明必要的 Android 网络权限和可选实验特性。不得提交 Meta 二进制文件。仅测试构建处理 OpenXR 扳机输入以改变三角形颜色。保持渲染架构和普通场景不变。
 
-Automate device check, test build, install and launch. Accept M0.1 only when the CLI discovers the running Operator, a simulated right Trigger press succeeds, and logs plus before/after MetaCam captures confirm the triangle changes from multicolor to green. Record evidence and release simulated input. Do not repeat M0 rendering, performance, stereo, physical tracking or cold-start checks. No production UI or Look changes.
+在 CS64 上提供 `task build:xr-test`、`task install:xr-test` 和 `task test:xr`，目标设备为序列号 `2G0YC5ZHB902K7` 的 Quest 3。复用已安装的工具。保留现有 ADB 任务、密钥、休眠设置、Root 状态和全局 SDK 配置。不执行设备测试环境配置命令，不将重启作为常规操作。即使测试失败也要恢复临时实验设置，仅移除测试创建的转发。
+
+自动完成设备检查、测试构建、安装和启动。M0.1 验收须同时满足以下条件：CLI 发现运行中的 Operator，成功模拟右手扳机按下，日志及前后两张 MetaCam 截图确认三角形由彩色变为绿色。记录证据并释放模拟输入。不重复 M0 的渲染、性能、双眼、物理追踪及冷启动检查。不添加正式界面，不修改 Look。
+
+## M1 — 可复用的 Rust XR 运行库
+
+为后续 Look 移植及其他 XR 应用提供最小公共基础。运行库封装 Android 生命周期、OpenXR 会话、Vulkan 初始化、wgpu 设备与队列、交换链管理、双眼追踪及帧循环。公共接口向应用提供 GPU 渲染目标、预测显示时间、双眼姿态和视场角以及必要的输入能力。运行库负责交换链图像的获取、等待和释放，保证 GPU 提交同步和资源销毁顺序正确。图像归 OpenXR 所有。
+
+将三角形绘制和扳机切换颜色逻辑保留在独立的 M0 示例中。保留 M0.1 的可选集成、普通包隔离、现有 Taskfile 命令及自动化入口。沿用 Rust、wgpu 31、OpenXR 和 Vulkan，不升级依赖，不引入新应用框架，不做超出本阶段需要的通用化设计。不修改 Look 或 Gallery。
+
+仅验收运行库与示例编译、普通 APK 构建安装和启动、示例通过公共接口绘制三角形、普通 APK 不含 Operator，以及 `task test:xr` 通过并确认模拟输入仍能改变颜色。所有真机界面验收遵循上述无人值守原则。不重复 M0 专项验收，不增加性能、长期稳定性测试或其他实验。
+
+本规范使用中文，其他文档、代码、注释、日志及提交信息使用英文。更新 README.md 和必要的验收记录，验收通过后提交并推送至 GitHub 的 main 分支。

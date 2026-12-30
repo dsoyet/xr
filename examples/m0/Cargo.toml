@@ -1,0 +1,17 @@
+[package]
+name = "xr_m0"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+xr-operator = []
+
+[dependencies]
+android_logger = "0.15"
+glam = "0.33"
+log = "0.4"
+xr-runtime = { path = "../.." }
