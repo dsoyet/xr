@@ -60,3 +60,24 @@ Set `QUAD_EXTENT` and `MAX_PANELS` together. The default count is one. Use `Gpu:
 For a flat Quad pass zero radians and its centre pose. If `Gpu::cylinder` is true, pass a positive horizontal arc in radians, arc length as width, and the cylinder axis pose. Add local +Z times width divided by angle to the centre of the surface. Otherwise `Frame::mesh` records both eyes of the projected fallback. Consecutive meshes share a transparent layer. The runtime uses the existing eye targets unless a native eye renderer already owns them.
 
 Acquire and record video first, then panels. `Frame::set_projection_front(true)` puts transparent windowed video over the other panels. `Frame::has_projection()` identifies the application projection for `Quad::over_projection`. Native video and panel draw calls use separate encoders on one queue. Keep draw callbacks inside the frame and submit no extra devices or sessions.
+
+## Shared Quest 3 test lock on CS64
+
+Use PowerShell 7.4+ and [quest-test.ps1](quest-test.ps1) for every automated device window. XR, Look and Physics share the Windows named mutex `Global\Quest3-XR-Test`. Select the authorized transport with `ANDROID_SERIAL` when multiple devices are attached or when using Wi-Fi for the XR Trigger test. Physics selects its own wireless target. USB and Wi-Fi contend for the same mutex.
+
+Existing tasks acquire automatically. Build APKs and prepare local fixtures first. Keep installation, launch, Operator input, deployment, forwarding, capture, performance sampling and cleanup in **one** synchronous action. Separate install and launch commands each get their own window. A new project can wrap its device script like this.
+
+```powershell
+$env:QUEST3_TEST_TIMEOUT_SECONDS = '120'
+& ../xr/quest-test.ps1 -Project Example -Action {
+    try {
+        & ./start-device-test.ps1
+    } finally {
+        & ./clean-owned-resources.ps1
+    }
+}
+```
+
+A standalone worker with its own cleanup can use `pwsh -NoProfile -File ../xr/quest-test.ps1 -Project Example -Executable python test.py`. Pin the XR commit and verify the LF-normalized script SHA-256 as in Look and Physics. Use direct steps inside the owner. Nested wrappers fail immediately. Do not detach work. Wait defaults to 300 seconds, with `-TimeoutSeconds` overriding the environment and zero allowing one immediate attempt. UTC logs show project, PID, status and wait in milliseconds. A timeout skips the action. Run `task test:lock` for an offline check with fake ADB.
+
+Windows releases ownership on owner termination. The CS64 test account keeps `Quest3-XR-Test.owner` under its temporary directory until success so an interruption is visible even without a waiter. After an abandoned mutex or unfinished action, the next holder checks device identity, focus, child processes, packages, test processes, Operator forwards, temporary properties and the codec probe before starting. On refusal, inspect the reported run and its resources. Restore only verified leftovers belonging to that run and retry. If an intentional baseline triggers the guard, reconcile the record only after confirming the previous worker has ended and every resource is accounted for. Never force-stop another project or clear shared forwards.

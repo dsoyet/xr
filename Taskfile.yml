@@ -54,19 +54,22 @@ tasks:
 
   install:
     cmds:
-      - adb install -r dist/xr-m0.apk
+      - pwsh -NoProfile -Command '& ./quest-test.ps1 XR { adb install -r dist/xr-m0.apk }'
 
   run:
     cmds:
-      - adb shell am start -W -n com.dsoyet.xr.m0/android.app.NativeActivity
+      - pwsh -NoProfile -Command '& ./quest-test.ps1 XR { adb shell am start -W -n com.dsoyet.xr.m0/android.app.NativeActivity }'
 
   logs:
     cmds:
       - adb logcat -s XRM0 OpenXR-Loader Vulkan AndroidRuntime libc
   install:xr-test:
     cmds:
-      - adb -s 2G0YC5ZHB902K7 install -r dist/xr-test.apk
+      - pwsh -NoProfile -File test-xr.ps1 -InstallOnly
 
   test:xr:
     cmds:
       - pwsh -NoProfile -File test-xr.ps1
+  test:lock:
+    cmds:
+      - pwsh -NoProfile -File test-quest-lock.ps1

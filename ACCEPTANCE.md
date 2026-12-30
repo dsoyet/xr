@@ -78,3 +78,20 @@ CS64 built the original M0 release APK and passed Android workspace Clippy with 
 * M16 created both EXT trackers, with FB aim enabled. [Runtime samples](evidence/look-m18/hands.log) show both hands changing to active under Operator injection. The [synthetic sequence](evidence/look-m18/m16.json) scrolled, hit the fifth item once, opened a picture, resized and transformed the window. Deterministic Look tests cover lost tracking, neutral recovery, arbitration and modifier pinches. No real hands or wearer assessment.
 * M17 negotiated two retained slots and native cylinders. [Controller sequence](evidence/look-m18/m17.json) verified a 1.2 rad arc, static reuse across multiple submissions, directory and picture hits, MR, VR180 and reset. A temporary test build omitted the cylinder extension on this same headset. The [mesh sequence](evidence/look-m18/mesh.json) and [layer trace](evidence/look-m18/mesh.log) verified projection fallback and native slot reallocation. The shipping runtime requests the extension when present.
 * M18 [two-window run](evidence/look-m18/m18.json) used one session and one Vulkan adapter. Each browser compared its device and queue with the session handles. Two native panels were submitted together, then one with a video projection, then just the immersive projection. Returning restored both transforms. Closing the local video window released slot one while slot zero remained visible. No application video copies, room capture or sustained load tests.
+
+## Shared Quest 3 lock · 2026-12-31, CS64
+
+`task test:lock` passed using separate PowerShell processes and simulated ADB. A waiter stayed outside through cleanup, a one-second timeout skipped its action, and the waiter continued after release. A thrown error released the mutex. Nested acquisition was rejected. Killing the owner produced an abandoned mutex. The next holder rejected a simulated Operator forward, retained the interruption record and allowed a clean retry. A separate read-only check with a simulated interruption record also passed on the idle headset.
+
+With the real mutex held, zero-timeout checks rejected XR install, run and test install, Look install, hands and lock smoke, and Physics script and verify before device work. Source version of [the shared tool](quest-test.ps1) by SHA-256 with LF endings is `d6a10cb5473ac3f388fe172486af5e5e979903ef5dc459505f09036c7d7ea837`.
+
+Concurrent task launches on the same Wi-Fi Quest 3 produced these UTC events on 2026-12-30 (local date above). Both returned zero.
+
+| Task | Waiting | Acquired | Released | Wait (ms) |
+| --- | --- | --- | --- | ---: |
+| Physics `task script` | 18:59:21.4044251 | 18:59:21.4319006 | 18:59:50.6727899 | 28 |
+| Look `task test:xr-lock` | 18:59:22.0632479 | 18:59:50.6744444 | 19:00:07.3143109 | 28612 |
+
+Physics installed its isolated APK, launched, injected in-app script inputs through exit stage 10, collected evidence and uninstalled before Look acquired. Physics used no capture. Look installed its test APK, deployed one image, launched, recorded an Operator trigger hit on image 0 and captured one muted 1024×1024 MetaCam PNG. Its input release, stop, forward removal, property restoration, fixture removal and uninstall finished before unlock.
+
+A zero-timeout postflight acquired and released immediately. No new test packages, processes, file roots, forwards, temporary flags or owner record remained. The pre-existing XR test APK, ordinary packages and cached processes were preserved. MetaCam PLAY_AUDIO stayed at ignore. Logs and capture stayed local. No historical feature, performance or endurance suites were rerun.

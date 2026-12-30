@@ -50,3 +50,11 @@ Frame::set_passthrough 请求背景，默认关闭。查询 XR_FB_passthrough �
 M16 Application::HAND_TRACKING 默认关闭。可选启用 XR_EXT_hand_tracking 及 XR_FB_hand_tracking_aim，验证系统能力，在 LOCAL 采集双手关节、有效性、Aim 和捏合。Frame::hands 左右顺序返回可选状态，丢失或失焦清除。保留原 Touch 输入，由应用统一仲裁、去抖和映射。
 M17/M18 Application::MAX_PANELS 默认一块。Gpu::panel_limit 和 cylinder 按设备尺寸、层数和扩展协商。Frame::panel 接收稳定槽号、Quad、水平弧度、脏标记及绘制回调。平面为零，曲面优先 XR_KHR_composition_layer_cylinder。无扩展时支持应用用 Projection 绘制保留 Canvas 曲面网格。支持 MR 背景、视频 Projection 与多窗组合，保持原生编码器独占及 GPU 提交同步，不新增设备或纹理复制。静态内容复用，Frame::release_panel 释放未用槽。沉浸式仅提交双眼视频。
 验收原示例 Release 和 Clippy，通过 Look 串行核对 Quest 3 实际色彩能力、手部创建与采样、输入恢复、双窗层数与命中、曲面与 MR 切换、静态复用、VR180 往返及销毁，保存日志与图像。分别报告 Operator 能力、合成序列与真实手部追踪。无 Root、授权或全局 SDK 变更，清理测试资源。
+
+## Quest 3 跨项目真机测试锁
+
+CS64 上由 XR 提供唯一的 PowerShell 公共工具，使用 Windows Named Mutex `Global\Quest3-XR-Test`。XR、Look、Physics 和后续项目共用同一固定版本的协议，与工作目录、进程、设备序列号及 USB / Wi-Fi ADB 传输无关。沿用 Taskfile 命令，不增加常驻进程、调度服务或运行时依赖。
+
+- 源码分析、编译、打包、单元测试及纯只读查询可并行。公共入口在第一次影响设备前获取锁，覆盖同一轮的 APK 安装、启动、停止和卸载，测试文件部署，ADB 转发及临时设置，Operator 连接与模拟输入，MetaCam 截图或录屏，性能采集和全部清理。独立部署或启动命令也要互斥。组合命令只在最外层获取一次，内部步骤同步完成，禁止子进程重新等待父进程持有的锁。
+- 可配置等待上限，记录项目、等待耗时、获取、超时及释放。超时不操作设备。失败或取消仍在锁内释放输入、移除本轮转发和临时资源、恢复本轮修改，最后释放锁并传播失败。进程异常终止后由 Windows 回收所有权。发现弃锁或未完成的测试时，先只读核对设备身份、运行状态及测试资源，归属或安全性不明时停止，不覆盖其他项目状态。保持 MetaCam 静音、Root、休眠、授权和系统保护设置不变。
+- 在 CS64 先离线用独立进程验证排他、等待交接、超时、失败、嵌套和异常退出恢复。再并发发起 Look 与 Physics 各一次最小真机测试，核对同名锁、安装至清理的时间区间无交叉、输入与截图归属、锁可再次获取且无新增残留。遵守各项目的采集限制，不重复功能或性能验收。
