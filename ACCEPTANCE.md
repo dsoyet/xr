@@ -101,3 +101,9 @@ A zero-timeout postflight acquired and released immediately. No new test package
 The offline Windows mutex suite passed alias exclusion, independent transport concurrency, handoff, timeout, failure, nesting, abandonment and recovery. Two independent device test processes overlapped for 63.176 s. Look timed out once behind Physics, then acquired the original Quest mutex after 381.828 s on retry. The abandoned-owner check found the device idle before allowing the next action. No Physics process was stopped or changed by Look.
 
 Release ARM64 Look builds and XR Clippy passed. With Meta XR Operator, the retained foreground layer rendered an in-memory text probe over existing 1080p AVC and 8192×4096 HEVC video. Both sessions returned to the spherical wall. Each recorded 13 seek draws, all with a matching caption timestamp. The HEVC session logged one drop. This probe verifies rendering, separate from sidecar discovery. See [aggregate metrics](evidence/m26.json).
+
+## M23–M26 unattended deployment · 2026-12-31
+
+Both Android 15 / HyperOS 2.0 devices completed independent locked runs concurrently without manual input. On the 25053RT47C phone and 25053RP5CC tablet, all eight root preflights returned UID 0. Each device installed and replaced the release and isolated test APKs. The four first grants succeeded via ordinary shell. Both replacement pairs detected existing authorization and skipped writes. Each test-only file marker survived the update. Both release apps scanned Favorites, presented at least 60 frames of existing video and returned to Grid.
+
+Reacquisition confirmed the release APK digest, UID allow, no test package and no staged APK on either device. The privileged AppOps fallback, cancellation and failed-install cleanup were checked offline. No system protection or Quest permissions were changed. See [structured observations](evidence/m26-install.json).

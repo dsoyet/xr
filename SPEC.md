@@ -61,3 +61,13 @@ CS64 上由 XR 提供唯一的 PowerShell 公共工具，使用 Windows Named Mu
 
 ## Look M23–M26 设备协调
 扩展 quest-test.ps1 可选 -Device ADB_ID，显式查询 ro.serialno，USB 与 Wi-Fi 同机共锁，普通设备 Global\Android-<serial>-Test，Quest 3 继续 Global\Quest3-XR-Test，兼容原调用和 Physics。不同设备独立并行，同机安装到清理全程互斥，异常释放并保留中断检查。验证别名互斥、异机并行与旧锁回归。仅允许唤醒和解除无密码锁，不更改保护配置。M24–M26 沿用 wgpu 31.0.1 共享设备双眼目标，允许视频提交后追加 GPU 字幕合成，遵守层数与交换链生命周期；验收 Quest 普通/VR180 字幕及定位。无 Physics 业务变更。
+
+### M23–M26 补充 · HyperOS 无人值守安装
+
+仅适用于 CS64 已授权的 Android 15 / HyperOS 2.0 平板 0708488005901540、手机 47301e5。保留既有命令、按物理设备独立互斥和 Quest 3 原 ADB 安装方式。XR 提供公共 Android 安装工具，Look 正式与测试安装共用。在持锁区间内以显式 ADB ID 复核物理序列号、型号、Android 版本及 su -c id 为 uid=0。每轮独立 /data/local/tmp 路径，普通 adb push，固定 su -c 'pm install -r …'（测试包允许 -t），检查退出状态和 Success。正常、失败、超时、取消都用非特权 shell rm -f 清理本轮文件并检查结果，异常明确报错，不回退交互安装。仅预检和安装使用 su，应用本身不要求 Root。不更改优化、安全中心、SELinux、签名验证或系统保护。
+两机并行复用本轮测试 APK，分别持锁完成首次安装、启动、写入独立测试包专属数据标记、覆盖安装、校验标记及重启、清理本轮测试包和临时文件，验证锁释放。保留用户包与数据。记录脱敏时间、结果和无人值守情况，不重复媒体测试。
+
+### M23–M26 补充 · 无人值守公共存储（优先于前段授权限制）
+
+XR 公共工具在独立设备锁内统一完成连接与身份核对、亮屏、仅解除无密码锁、Root 安装、按需授权、启动、调用 GUI 验收与清理。先核对 APK 包名和 Manifest 声明。安装后查询 MANAGE_EXTERNAL_STORAGE 的 UID AppOp，仅未授权时普通 shell appops set --uid <包名> MANAGE_EXTERNAL_STORAGE allow，失败或无效才使用 su -c 的 cmd appops 设置同一项，并复查。Root 只用于身份预检、安装及这项必要授权回退。正式包覆盖升级保留授权及系统授权入口；独立测试包只操作本轮新装的实例，结束随卸载清理。Look 只读访问公共目录，不授予其他权限，不更改全局配置、Windows 或 Quest 机制。
+验收两台设备并行无人工输入，检查首次和覆盖安装、数据保留、AppOps、应用实际访问 Favorites 或 Copy 已有视频、短播退出、正式授权保留、临时文件与测试包清理以及锁再次获取。不复制或生成媒体，不重跑既有功能、性能和零拷贝专项。

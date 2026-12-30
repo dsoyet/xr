@@ -1,0 +1,102 @@
+[
+  {
+    "release": {
+      "first": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1578,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1360,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "public_scan": true,
+      "video_frames_at_least": 60,
+      "exit_to_grid": true,
+      "permission_retained": true,
+      "apk_sha256": "58d244f3f2ea362c33a7f1f9deebdbfa031ba405847a53971678aab2d76b62c7"
+    },
+    "test": {
+      "first": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1519,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RT47C",
+        "root_uid": 0,
+        "elapsed_ms": 1249,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "launches": 2,
+      "preserved": true,
+      "apk_sha256": "3ab252fa07a62c77f82e7233e90b1cf620c1752bfc50469b478bb81bfed7c9c3",
+      "removed": true
+    },
+    "role": "phone",
+    "lock_acquired_utc": "2026-12-30T20:12:07.2501960Z",
+    "lock_released_utc": "2026-12-30T20:12:20.5742990Z",
+    "reacquired": true,
+    "uid_mode_after_cleanup": "allow",
+    "installed_sha256_verified": true,
+    "staging_files_remaining": 0
+  },
+  {
+    "release": {
+      "first": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1222,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1014,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "public_scan": true,
+      "video_frames_at_least": 60,
+      "exit_to_grid": true,
+      "permission_retained": true,
+      "apk_sha256": "58d244f3f2ea362c33a7f1f9deebdbfa031ba405847a53971678aab2d76b62c7"
+    },
+    "test": {
+      "first": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 1021,
+        "cleaned": true,
+        "storage": "shell"
+      },
+      "replace": {
+        "model": "25053RP5CC",
+        "root_uid": 0,
+        "elapsed_ms": 950,
+        "cleaned": true,
+        "storage": "existing"
+      },
+      "launches": 2,
+      "preserved": true,
+      "apk_sha256": "3ab252fa07a62c77f82e7233e90b1cf620c1752bfc50469b478bb81bfed7c9c3",
+      "removed": true
+    },
+    "role": "tablet",
+    "lock_acquired_utc": "2026-12-30T20:12:07.2534888Z",
+    "lock_released_utc": "2026-12-30T20:12:18.5531989Z",
+    "reacquired": true,
+    "uid_mode_after_cleanup": "allow",
+    "installed_sha256_verified": true,
+    "staging_files_remaining": 0
+  }
+]
