@@ -1,0 +1,48 @@
+version: '3'
+
+vars:
+  BT: '{{.ANDROID_HOME}}/build-tools/36.0.0'
+  LOADER: '1.1.67'
+
+tasks:
+  loader:
+    status:
+      - test -f dist/loader.aar
+    cmds:
+      - curl.exe -fL --retry 2 https://repo.maven.apache.org/maven2/org/khronos/openxr/openxr_loader_for_android/{{.LOADER}}/openxr_loader_for_android-{{.LOADER}}.aar -o dist/download.aar
+      - mv dist/download.aar dist/loader.aar
+
+  key:
+    status:
+      - test -f dist/local.p12
+    cmds:
+      - keytool -genkeypair -keystore dist/local.p12 -storetype PKCS12 -storepass android -alias local -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=XR M0 Local"
+
+  build:
+    env:
+      CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang.cmd'
+    cmds:
+      - mkdir -p dist/lib/arm64-v8a
+      - task: loader
+      - task: key
+      - pwsh -NoProfile -Command 'if ((Get-FileHash dist/loader.aar).Hash -ne "0922D6C2AB25191437CC67658E853ABAE85D4E7E8987730B2F334E8053BA712E") { throw "Invalid loader" }'
+      - tar.exe -xf dist/loader.aar -C dist jni/arm64-v8a/libopenxr_loader.so META-INF/LICENSE
+      - cp dist/jni/arm64-v8a/libopenxr_loader.so dist/lib/arm64-v8a/
+      - cargo build --release --locked --target aarch64-linux-android
+      - cp target/aarch64-linux-android/release/libxr_m0.so dist/lib/arm64-v8a/
+      - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest AndroidManifest.xml -o dist/base.apk'
+      - jar uf dist/base.apk -C dist lib -C dist META-INF/LICENSE
+      - '"{{.BT}}/zipalign.exe" -f 4 dist/base.apk dist/aligned.apk'
+      - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/xr-m0.apk dist/aligned.apk
+
+  install:
+    cmds:
+      - adb install -r dist/xr-m0.apk
+
+  run:
+    cmds:
+      - adb shell am start -W -n com.dsoyet.xr.m0/android.app.NativeActivity
+
+  logs:
+    cmds:
+      - adb logcat -s XRM0 OpenXR-Loader Vulkan AndroidRuntime libc
