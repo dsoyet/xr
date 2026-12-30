@@ -8,6 +8,9 @@ if ($Case) {
     $env:ANDROID_SERIAL = 'offline'
     function adb {
         switch ($args -join ' ') {
+            '-s usb shell getprop ro.serialno' { 'mockA' }
+            '-s wifi shell getprop ro.serialno' { 'mockA' }
+            '-s other shell getprop ro.serialno' { 'mockB' }
             '-s offline shell getprop ro.product.model' { 'Quest 3' }
             '-s offline shell getprop ro.product.device' { 'eureka' }
             '-s offline shell getprop ro.product.manufacturer' { 'Oculus' }
@@ -20,6 +23,18 @@ if ($Case) {
                 }
             }
         }
+    }
+    if ($Case -in 'usb','wifi','other') {
+        & "$PSScriptRoot/quest-test.ps1" -Device $Case -Project look -Action {
+            if ($Case -eq 'usb') {
+                Set-Content "$Directory/mobile" 'held'
+                while (!(Test-Path "$Directory/free")) { Start-Sleep -Milliseconds 25 }
+            } elseif ($Case -eq 'wifi' -and !(Test-Path "$Directory/free")) {
+                throw 'Overlapping transports'
+            }
+            Write-Host 'action complete'
+        }
+        return
     }
     if ($Case -eq 'timeout') { $env:QUEST3_TEST_TIMEOUT_SECONDS = '1' }
     & "$PSScriptRoot/quest-test.ps1" $Case {
@@ -73,6 +88,16 @@ function Assert-Worker($id, $pattern, $failure = $false) {
     Write-Host "$id OK"
 }
 try {
+    Start-Worker usb
+    Wait-Output mobile held
+    Start-Worker wifi
+    Wait-Output wifi.out ' waiting '
+    Start-Worker other
+    Assert-Worker other 'Android-mockB-Test'
+    Set-Content "$Directory/free" 'release'
+    Assert-Worker usb 'Android-mockA-Test'
+    Assert-Worker wifi 'Android-mockA-Test'
+    if ($env:XR_MOBILE_ONLY) { return }
     Start-Worker hold
     Wait-Output inside held
     Start-Worker wait

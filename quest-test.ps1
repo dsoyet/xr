@@ -1,5 +1,5 @@
 #requires -Version 7.4
-# One synchronous action (including its cleanup) per headset window.
+# One synchronous action including cleanup per physical device.
 [CmdletBinding(DefaultParameterSetName='Script')]
 param(
     [Parameter(Mandatory, Position=0)]
@@ -15,6 +15,7 @@ param(
     [Parameter(ParameterSetName='Process', ValueFromRemainingArguments)]
     [string[]]$Arguments,
 
+    [ValidatePattern('^[a-zA-Z0-9._:-]+$')] [string]$Device,
     [ValidateRange(0, 2147483)]
     [int]$TimeoutSeconds = ($env:QUEST3_TEST_TIMEOUT_SECONDS ?? 300)
 )
@@ -23,10 +24,21 @@ $PSNativeCommandUseErrorActionPreference = $true
 if (!$IsWindows) { throw 'Quest tests require Windows' }
 if ($env:QUEST3_TEST_OWNER) { throw 'Nested Quest test. Call the device step directly inside the outer action.' }
 
-$name = 'Global\Quest3-XR-Test'
+$key = 'Quest3-XR-Test'
+if ($Device) {
+    # Only identity queries may precede acquisition. Never use a transport ID as a lock key.
+    $physicalSerial = adb -s $Device shell getprop ro.serialno
+    if (!$physicalSerial -or $physicalSerial -notmatch '^[a-zA-Z0-9_-]+$' -or $physicalSerial -eq 'unknown') {
+        throw 'No stable device identity'
+    }
+    if ((adb -s $Device shell getprop ro.product.device) -ne 'eureka') {
+        $key = "Android-$physicalSerial-Test"
+    }
+}
+$name = "Global\$key"
 # The kernel forgets abandonment when the last handle closes. Keep a crash
 # witness in the CS64 test account's temp directory, never a second lock.
-$witness = Join-Path ([IO.Path]::GetTempPath()) 'Quest3-XR-Test.owner'
+$witness = Join-Path ([IO.Path]::GetTempPath()) "$key.owner"
 function Write-LockStatus($state) {
     Write-Host "$([DateTime]::UtcNow.ToString('o')) $name project=$Project pid=$PID $state wait_ms=$($timer.ElapsedMilliseconds)"
 }
@@ -34,8 +46,8 @@ function Write-LockStatus($state) {
 function Assert-QuestIdle {
     $previous = if (Test-Path -LiteralPath $witness) { [IO.File]::ReadAllText($witness) }
     Write-Warning "Interrupted Quest test ($previous). Checking resources read-only."
-    $target = $env:ANDROID_SERIAL
-    if (!$target) { $target = adb get-serialno }
+    $target = if ($Device) { $Device } else { $env:ANDROID_SERIAL }
+    if (!$target) { throw 'Set ANDROID_SERIAL for recovery' }
     if (!$target -or (adb -s $target shell getprop ro.product.model) -ne 'Quest 3' -or
         (adb -s $target shell getprop ro.product.device) -ne 'eureka' -or
         (adb -s $target shell getprop ro.product.manufacturer) -ne 'Oculus') {
@@ -84,15 +96,27 @@ try {
         throw [TimeoutException]::new("Timed out waiting for $name")
     }
     Write-LockStatus acquired
-    if ($abandoned -or (Test-Path -LiteralPath $witness)) { Assert-QuestIdle }
+    if ($Device) {
+        if ((adb -s $Device shell getprop ro.serialno) -cne $physicalSerial) { throw 'Device changed' }
+    }
+    if ($abandoned -or (Test-Path -LiteralPath $witness)) {
+        if ($key -eq 'Quest3-XR-Test') { Assert-QuestIdle }
+        elseif (Test-Path -LiteralPath $witness) {
+            $owner = [IO.File]::ReadAllText($witness)
+            if ($owner -notmatch '^(\d+) [\w.-]+$' -or
+                (Get-CimInstance Win32_Process -Filter "ParentProcessId=$($Matches[1])")) {
+                throw "Review interrupted Android worker in $witness"
+            }
+        }
+    }
     [IO.File]::WriteAllText($witness, "$PID $Project")
-    $env:QUEST3_TEST_OWNER = "$PID"
+    if ($key -eq 'Quest3-XR-Test') { $env:QUEST3_TEST_OWNER = "$PID" }
     if ($Action) { & $Action } else { & $Executable @Arguments }
     Remove-Item -LiteralPath $witness
 } finally {
     try {
         if ($held) {
-            $env:QUEST3_TEST_OWNER = $null
+            if ($key -eq 'Quest3-XR-Test') { $env:QUEST3_TEST_OWNER = $null }
             $mutex.ReleaseMutex()
             Write-LockStatus released
         }

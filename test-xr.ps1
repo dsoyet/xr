@@ -33,7 +33,7 @@ function Get-TriangleColors($name) {
 }
 
 if (!$InstallOnly) { task build:xr-test }
-& "$PSScriptRoot/quest-test.ps1" XR {
+& "$PSScriptRoot/quest-test.ps1" XR -Device $serial -Action {
     if ((Invoke-QuestAdb shell getprop ro.serialno) -ne '2G0YC5ZHB902K7') { throw 'Unexpected Quest' }
     Invoke-QuestAdb install -r dist/xr-test.apk
     if ($InstallOnly) { return }

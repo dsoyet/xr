@@ -11,6 +11,7 @@ pub(crate) struct Panels {
     pub overlay: Option<Chain<2>>,
     pub mesh_at: Option<usize>,
     pub projection_front: bool,
+    pub foreground: Option<usize>,
     pub encoder: Option<wgpu::CommandEncoder>,
     pub session: xr::Session<xr::Vulkan>,
 }
@@ -38,6 +39,11 @@ impl Panels {
                 if *angle == 0. {
                     Layer::Quad(
                         xr::CompositionLayerQuad::new()
+                            .layer_flags(if self.foreground == Some(*slot) {
+                                xr::CompositionLayerFlags::BLEND_TEXTURE_SOURCE_ALPHA
+                            } else {
+                                xr::CompositionLayerFlags::EMPTY
+                            })
                             .space(space)
                             .eye_visibility(xr::EyeVisibility::BOTH)
                             .sub_image(image)
@@ -143,6 +149,30 @@ impl Frame<'_> {
             draw(encoder, &screen.views()[0]);
         }
         self.panels.submitted.push((slot, quad, angle));
+        Ok(())
+    }
+
+    /// Submit one transparent, premultiplied quad above a video projection.
+    /// Call last, using a retained slot distinct from the content panels.
+    pub fn foreground(
+        &mut self,
+        slot: usize,
+        quad: Quad,
+        dirty: bool,
+        draw: impl FnOnce(&mut wgpu::CommandEncoder, &wgpu::TextureView),
+    ) -> Result<()> {
+        ensure!(
+            self.panels.foreground.is_none() && quad.over_projection,
+            "Invalid foreground"
+        );
+        // A projection consumes one of the available composition layers.
+        ensure!(
+            self.panels.submitted.len() + usize::from(self.panels.mesh_at.is_some()) + 2
+                <= self.gpu.panel_limit,
+            "No foreground layer available"
+        );
+        self.panel(slot, quad, 0., dirty, draw)?;
+        self.panels.foreground = Some(slot);
         Ok(())
     }
 

@@ -95,3 +95,9 @@ Concurrent task launches on the same Wi-Fi Quest 3 produced these UTC events on 
 Physics installed its isolated APK, launched, injected in-app script inputs through exit stage 10, collected evidence and uninstalled before Look acquired. Physics used no capture. Look installed its test APK, deployed one image, launched, recorded an Operator trigger hit on image 0 and captured one muted 1024×1024 MetaCam PNG. Its input release, stop, forward removal, property restoration, fixture removal and uninstall finished before unlock.
 
 A zero-timeout postflight acquired and released immediately. No new test packages, processes, file roots, forwards, temporary flags or owner record remained. The pre-existing XR test APK, ordinary packages and cached processes were preserved. MetaCam PLAY_AUDIO stayed at ignore. Logs and capture stayed local. No historical feature, performance or endurance suites were rerun.
+
+## Look M23–M26 · 2026-12-31
+
+The offline Windows mutex suite passed alias exclusion, independent transport concurrency, handoff, timeout, failure, nesting, abandonment and recovery. Two independent device test processes overlapped for 63.176 s. Look timed out once behind Physics, then acquired the original Quest mutex after 381.828 s on retry. The abandoned-owner check found the device idle before allowing the next action. No Physics process was stopped or changed by Look.
+
+Release ARM64 Look builds and XR Clippy passed. With Meta XR Operator, the retained foreground layer rendered an in-memory text probe over existing 1080p AVC and 8192×4096 HEVC video. Both sessions returned to the spherical wall. Each recorded 13 seek draws, all with a matching caption timestamp. The HEVC session logged one drop. This probe verifies rendering, separate from sidecar discovery. See [aggregate metrics](evidence/m26.json).

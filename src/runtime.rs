@@ -247,6 +247,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
         encoder: None,
         mesh_at: None,
         projection_front: false,
+        foreground: None,
         overlay: None,
     };
     if let Some(screen) = screen {
@@ -342,6 +343,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
         panels.submitted.clear();
         panels.mesh_at = None;
         panels.projection_front = false;
+        panels.foreground = None;
         let mut requested = false;
         let mut frame = Frame {
             passthrough: &mut requested,
@@ -423,7 +425,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
         }
         if project && (panels.mesh_at.is_none() || overlay) {
             let at = if panels.projection_front {
-                layers.len()
+                layers.len() - usize::from(panels.foreground.is_some())
             } else {
                 offset
             };

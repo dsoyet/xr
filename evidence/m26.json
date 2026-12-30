@@ -1,0 +1,57 @@
+{
+  "kernel_tests": [
+    "usb_wifi_alias",
+    "independent_device",
+    "timeout",
+    "exclusive_handoff",
+    "failure",
+    "nested",
+    "abandoned",
+    "recovery"
+  ],
+  "independent_lock_overlap_ms": 63176,
+  "foreground": {
+    "operator": true,
+    "caption_input": "in-memory probe only",
+    "streams": [
+      {
+        "codec": "c2.qti.avc.decoder",
+        "dimensions": "1920x1080",
+        "hardware": true,
+        "dual_eye": true,
+        "sphere_returned": true,
+        "requests": 13,
+        "drawn": 13,
+        "caption_layouts": 14,
+        "stereo_layouts": 0,
+        "seek_draws_with_caption_at_same_pts": 13,
+        "paused": true,
+        "resumed": true,
+        "probe": true,
+        "imported": 198,
+        "rendered": 788,
+        "decoded": 405,
+        "dropped": 0
+      },
+      {
+        "codec": "c2.qti.hevc.decoder",
+        "dimensions": "8192x4096",
+        "hardware": true,
+        "dual_eye": true,
+        "sphere_returned": true,
+        "requests": 13,
+        "drawn": 13,
+        "caption_layouts": 14,
+        "stereo_layouts": 13,
+        "seek_draws_with_caption_at_same_pts": 13,
+        "paused": true,
+        "resumed": true,
+        "probe": true,
+        "imported": 240,
+        "rendered": 1109,
+        "decoded": 1162,
+        "dropped": 1
+      }
+    ]
+  }
+}

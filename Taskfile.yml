@@ -3,6 +3,7 @@ version: '3'
 vars:
   BT: '{{.ANDROID_HOME}}/build-tools/36.0.0'
   LOADER: '1.1.67'
+  SERIAL: '{{.ANDROID_SERIAL | default "2G0YC5ZHB902K7"}}'
 
 tasks:
   loader:
@@ -54,15 +55,15 @@ tasks:
 
   install:
     cmds:
-      - pwsh -NoProfile -Command '& ./quest-test.ps1 XR { adb install -r dist/xr-m0.apk }'
+      - pwsh -NoProfile -Command '& ./quest-test.ps1 XR -Device "{{.SERIAL}}" -Action { adb -s $Device install -r dist/xr-m0.apk }'
 
   run:
     cmds:
-      - pwsh -NoProfile -Command '& ./quest-test.ps1 XR { adb shell am start -W -n com.dsoyet.xr.m0/android.app.NativeActivity }'
+      - pwsh -NoProfile -Command '& ./quest-test.ps1 XR -Device "{{.SERIAL}}" -Action { adb -s $Device shell am start -W -n com.dsoyet.xr.m0/android.app.NativeActivity }'
 
   logs:
     cmds:
-      - adb logcat -s XRM0 OpenXR-Loader Vulkan AndroidRuntime libc
+      - adb -s "{{.SERIAL}}" logcat -s XRM0 OpenXR-Loader Vulkan AndroidRuntime libc
   install:xr-test:
     cmds:
       - pwsh -NoProfile -File test-xr.ps1 -InstallOnly
