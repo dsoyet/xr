@@ -1,4 +1,6 @@
 mod gpu;
+#[cfg(feature = "xr-operator")]
+mod operator;
 mod triangle;
 
 use android_activity::{AndroidApp, MainEvent, PollEvent};
@@ -47,6 +49,8 @@ fn run(app: AndroidApp) -> Result<()> {
     let (session, mut waiter, mut stream) =
         unsafe { instance.create_session::<xr::Vulkan>(system, &binding)? };
     info!("Session created");
+    #[cfg(feature = "xr-operator")]
+    let mut trigger = operator::Trigger::new(&instance, &session)?;
     let space =
         session.create_reference_space(xr::ReferenceSpaceType::LOCAL, xr::Posef::IDENTITY)?;
     let eyes = instance.enumerate_view_configuration_views(system, STEREO)?;
@@ -152,6 +156,11 @@ fn run(app: AndroidApp) -> Result<()> {
                 stream.end(time, BLACK, &[])?;
                 count = 0;
                 continue;
+            }
+            #[cfg(feature = "xr-operator")]
+            if trigger.pressed(&session)? {
+                triangle.green = !triangle.green;
+                info!("Right trigger pressed, green={}", triangle.green);
             }
             let index = chain.acquire_image()? as usize;
             chain.wait_image(xr::Duration::INFINITE)?;

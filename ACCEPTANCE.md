@@ -1,3 +1,21 @@
+# Quest 3 M0.1 unattended input acceptance
+
+Passed on CS64 on 2026-12-30 using `task test:xr`, Meta VR CLI 1.12.1.48.12 and Meta XR Operator Standalone 207.0.1. No wearer or manual controller input was required.
+
+| Check | Evidence |
+|---|---|
+| Discovery | CLI detected AgenticXR_MCP_Server over a temporary ADB forward with input enabled. The live session reported XR_SESSION_STATE_FOCUSED. |
+| Simulated input | openxr_set_controller_input succeeded for the right Trigger at 1.0. Operator logged it at 17:06:26.781 and the app logged exactly one `green=true` transition at 17:06:26.787. |
+| Visual change | MetaCam samples near the top, bottom left and bottom right changed from #F95F55, #01E479 and #548BE6 to #00FF01 at all three locations. |
+
+[Input log](evidence/m0.1/input.log) · [Result](evidence/m0.1/result.json)
+
+| Before | After |
+|---|---|
+| ![Multicolor triangle](evidence/m0.1/before.png) | ![Green triangle](evidence/m0.1/after.png) |
+
+The test released the simulated devices, stopped the test app, removed its forward and restored the experimental property. APK inspection found the ARM64 layer, implicit JSON, INTERNET permission and optional experimental feature only in the test package. The standalone layer logged missing optional MediaProjection Java classes. Both screenshots came from MetaCam. M0 checks below are historical. This simulation does not exercise physical head motion.
+
 # Quest 3 M0 acceptance
 
 Passed on CS64 with one ADB-authorized Quest 3 (Android API 34), 2026-12-30. Times below are device log times. No root or PC streaming was used.

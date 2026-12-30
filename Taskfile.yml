@@ -19,21 +19,38 @@ tasks:
       - keytool -genkeypair -keystore dist/local.p12 -storetype PKCS12 -storepass android -alias local -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=XR M0 Local"
 
   build:
+    cmds:
+      - task: package
+        vars: { OUT: dist/normal, APK: xr-m0, MANIFEST: AndroidManifest.xml }
+
+  build:xr-test:
+    cmds:
+      - task: package
+        vars:
+          OUT: dist/operator
+          APK: xr-test
+          MANIFEST: dist/operator/AndroidManifest.xml
+          FEATURES: --features xr-operator
+          ASSETS: -C dist/operator assets
+
+  package:
+    internal: true
     env:
       CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER: '{{.ANDROID_NDK_HOME}}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang.cmd'
     cmds:
-      - mkdir -p dist/lib/arm64-v8a
+      - mkdir -p {{.OUT}}/lib/arm64-v8a
+      - '{{if .FEATURES}}pwsh -NoProfile -File operator-package.ps1{{end}}'
       - task: loader
       - task: key
       - pwsh -NoProfile -Command 'if ((Get-FileHash dist/loader.aar).Hash -ne "0922D6C2AB25191437CC67658E853ABAE85D4E7E8987730B2F334E8053BA712E") { throw "Invalid loader" }'
       - tar.exe -xf dist/loader.aar -C dist jni/arm64-v8a/libopenxr_loader.so META-INF/LICENSE
-      - cp dist/jni/arm64-v8a/libopenxr_loader.so dist/lib/arm64-v8a/
-      - cargo build --release --locked --target aarch64-linux-android
-      - cp target/aarch64-linux-android/release/libxr_m0.so dist/lib/arm64-v8a/
-      - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest AndroidManifest.xml -o dist/base.apk'
-      - jar uf dist/base.apk -C dist lib -C dist META-INF/LICENSE
-      - '"{{.BT}}/zipalign.exe" -f 4 dist/base.apk dist/aligned.apk'
-      - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/xr-m0.apk dist/aligned.apk
+      - cp dist/jni/arm64-v8a/libopenxr_loader.so {{.OUT}}/lib/arm64-v8a/
+      - cargo build --release --locked {{.FEATURES}} --target aarch64-linux-android
+      - cp target/aarch64-linux-android/release/libxr_m0.so {{.OUT}}/lib/arm64-v8a/
+      - '"{{.BT}}/aapt2.exe" link -I "{{.ANDROID_HOME}}/platforms/android-36/android.jar" --manifest {{.MANIFEST}} -o {{.OUT}}/base.apk'
+      - jar uf {{.OUT}}/base.apk -C {{.OUT}} lib {{.ASSETS}} -C dist META-INF/LICENSE
+      - '"{{.BT}}/zipalign.exe" -f 4 {{.OUT}}/base.apk {{.OUT}}/aligned.apk'
+      - java -jar "{{.BT}}/lib/apksigner.jar" sign --ks dist/local.p12 --ks-pass pass:android --out dist/{{.APK}}.apk {{.OUT}}/aligned.apk
 
   install:
     cmds:
@@ -46,3 +63,10 @@ tasks:
   logs:
     cmds:
       - adb logcat -s XRM0 OpenXR-Loader Vulkan AndroidRuntime libc
+  install:xr-test:
+    cmds:
+      - adb -s 2G0YC5ZHB902K7 install -r dist/xr-test.apk
+
+  test:xr:
+    cmds:
+      - pwsh -NoProfile -File test-xr.ps1

@@ -3,6 +3,8 @@ use openxr as xr;
 use wgpu::*;
 
 pub struct Triangle {
+    #[cfg(feature = "xr-operator")]
+    pub green: bool,
     pipeline: RenderPipeline,
     eyes: [(Buffer, BindGroup); 2],
     anchor: Option<Mat4>,
@@ -60,6 +62,8 @@ impl Triangle {
             (buffer, group)
         });
         Self {
+            #[cfg(feature = "xr-operator")]
+            green: false,
             pipeline,
             eyes,
             anchor: None,
@@ -114,7 +118,11 @@ impl Triangle {
             });
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, group, &[]);
-            pass.draw(0..3, 0..1);
+            #[cfg(feature = "xr-operator")]
+            let first = u32::from(self.green);
+            #[cfg(not(feature = "xr-operator"))]
+            let first = 0;
+            pass.draw(0..3, first..first + 1);
         }
         queue.submit([encoder.finish()]);
     }
