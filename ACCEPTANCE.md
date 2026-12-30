@@ -59,3 +59,7 @@ The implementation was written independently. [wgpu-example](https://github.com/
 ## Look M4 Touch, 2026-12-30
 
 CS64 ARM64 Release, workspace Clippy and task test:xr passed. Quest 3 reached FOCUSED. The simulated Trigger toggled the example once, verified against the [MetaCam samples](evidence/look-m4/result.json). [Look input](evidence/look-m4/input.log) records right aim hits on adjacent cells, grip selection, tree toggle and return, stick paging and resizing. Look retains the captures. No physical controller or wearer assessment.
+
+## M6 and M7 integration, 2026-12-30
+
+ARM64 workspace Clippy and Release example passed on CS64. The Android-only library has no host unit test suite. Quest 3 exposed AHB, FOREIGN and samplerYcbcrConversion on the session device. Look and Gallery drew two 1680 × 1760 layers through the runtime-owned wgpu encoder. [Predicted stereo poses, FOVs and submissions](evidence/look-m6/stereo.log) cover static projection, ordinary video and SBS. Look retains the paired compositor images. Automated tests establish eye routing, with no wearer or physical head movement assessment.

@@ -25,6 +25,9 @@ pub trait Application: Sized {
     /// Opt into the full right Touch sample, including the trigger.
     const RIGHT_CONTROLLER: bool = false;
 
+    /// Opt into Android hardware buffer import when supported by the XR device.
+    const ANDROID_VIDEO: bool = false;
+
     fn new(gpu: &Gpu<'_>) -> Self;
     /// Record both eyes. The runtime submits the commands when this returns.
     fn render(&mut self, frame: Frame<'_>);
@@ -43,6 +46,21 @@ pub struct Frame<'a> {
 }
 
 impl Frame<'_> {
+    /// Record native rendering into both acquired views, e.g. an external
+    /// Android YCbCr texture that requires a Vulkan immutable sampler.
+    ///
+    /// # Safety
+    /// Use the supplied encoder exclusively for raw Vulkan commands. Never
+    /// retain views beyond this callback, finish or submit the encoder, or
+    /// destroy runtime-owned resources. Leave both layers in color attachment
+    /// layout and retain referenced resources until the submission completes.
+    pub unsafe fn with_eye_targets<T>(
+        &mut self,
+        f: impl FnOnce(&mut wgpu::CommandEncoder, &[wgpu::TextureView; 2]) -> T,
+    ) -> T {
+        f(self.encoder, self.targets)
+    }
+
     /// Clear and draw to eye 0 (left) or 1 (right). Only the pass escapes,
     /// so applications cannot keep a swapchain view after image release.
     pub fn begin_eye(&mut self, eye: usize, clear: wgpu::Color) -> wgpu::RenderPass<'_> {

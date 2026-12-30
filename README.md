@@ -36,3 +36,7 @@ For separate steps use `task build:xr-test` and `task install:xr-test`. Keep `di
 ## Right Touch input
 
 Set Application::RIGHT_CONTROLLER to receive Frame::controller with the synchronized LOCAL aim pose, trigger and squeeze values, A/B and stick axes. The action set is attached once. Unfocused frames or invalid aim return None. RIGHT_TRIGGER alone retains the single-action path. The example opts into the full sample in its Operator build.
+
+## Optional Android video integration
+
+Applications setting Application::ANDROID_VIDEO request hardware buffer import, foreign queue family transfer and YCbCr conversion on the runtime-selected Vulkan device. A missing capability is logged and leaves normal rendering available. Frame::with_eye_targets is unsafe. Use it only for exclusive native recording through the fresh wgpu Vulkan encoder. A native renderer must finish both eye layers in color attachment layout, respect the submission and swapchain lifetimes and leave submission to the runtime. Ordinary clients keep using begin_eye.
