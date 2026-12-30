@@ -1,0 +1,18 @@
+{
+  "input": "Meta XR Operator synthetic joints and FB aim",
+  "physical_hands": "not tested",
+  "limitations": "No separate middle or ring pinch presets. Check those mappings with deterministic poses.",
+  "checks": {
+    "trackers": true,
+    "locate": true,
+    "right_active": true,
+    "scroll": true,
+    "hit": true,
+    "preview": true,
+    "left_active": true,
+    "scale": true,
+    "move_rotate": true,
+    "single_hit": true
+  },
+  "status": "pass"
+}

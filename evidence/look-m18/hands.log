@@ -1,0 +1,16 @@
+12-30 19:36:32.121 16964 16989 I LookXR  : xr_runtime::hands: XR_EXT_hand_tracking=true supported=true XR_FB_hand_tracking_aim=true created=[true, true]
+12-30 19:36:32.235 16964 16989 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=0 active=Ok(false)
+12-30 19:36:32.235 16964 16989 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=1 active=Ok(false)
+12-30 19:36:34.831 16964 16989 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=1 active=Ok(true)
+12-30 19:36:48.234 16964 16989 I LookXR  : look_xr::shared::grid: Grid path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files n=2 page=1 visible=4 selected=0 tree=false cached=8 bytes=9830400 budget=67108864 frame=0 slot=0
+12-30 19:37:00.163 16964 16989 I LookXR  : look_xr::shared::grid: Hit x=319.9 y=240.2 index=4 path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png grip=false
+12-30 19:37:00.177 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:37:10.691 16964 16989 I LookXR  : xr_runtime::hands: xrLocateHandJointsEXT hand=0 active=Ok(true)
+12-30 19:37:11.080 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:37:11.538 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:37:11.816 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:37:12.801 16964 16989 I LookXR  : look_xr::shared::xr_backend: Window transform slot=0 focus=0 center=[6.054016e-5, 1.3880826, -1.4396863] rotation=[0.3740581, 0.0015730041, -0.0039363136, 0.92739564] width=3.7299109 curve=0 immersive=false
+12-30 19:37:13.121 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:37:30.842 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1
+12-30 19:37:31.856 16964 16989 I LookXR  : look_xr::shared::xr_backend: Window transform slot=0 focus=0 center=[0.0006847945, 1.4672644, -1.3629193] rotation=[0.3684173, -0.06494494, 0.15949781, 0.9135707] width=3.7299109 curve=0 immersive=false
+12-30 19:37:32.175 16964 16989 I LookXR  : look_xr::shared::app: Preview path=/storage/emulated/0/Android/data/com.dsoyet.look.test/files/4.png kind=Picture zoom=1 offset=(0.0,0.0) page=0 labels=0 quads=1

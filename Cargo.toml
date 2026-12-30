@@ -13,5 +13,5 @@ anyhow = "1"
 ash = "0.38"
 log = "0.4"
 openxr = "0.23"
-wgpu = { version = "31", default-features = false, features = ["std", "vulkan", "wgsl"] }
+wgpu = { version = "=31.0.1", default-features = false, features = ["std", "vulkan", "wgsl"] }
 wgpu-hal = { version = "31", features = ["vulkan"] }

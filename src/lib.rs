@@ -1,10 +1,14 @@
 //! Standalone Android OpenXR rendering on the runtime-selected Vulkan device.
+mod color;
 mod gpu;
+mod hands;
 mod input;
+mod panels;
 mod passthrough;
 mod runtime;
 
 pub use android_activity::AndroidApp;
+pub use hands::HandState;
 pub use input::Controller;
 pub use openxr;
 pub use runtime::run;
@@ -35,6 +39,10 @@ pub struct Gpu<'a> {
     /// Width and height of one eye in pixels.
     pub extent: [u32; 2],
     pub quad: Option<QuadTarget>,
+    /// Maximum retained panel slots, after reserving the requested MR underlay.
+    pub panel_limit: usize,
+    /// Native XR_KHR_composition_layer_cylinder is enabled.
+    pub cylinder: bool,
 }
 
 pub trait Application: Sized {
@@ -43,6 +51,9 @@ pub trait Application: Sized {
 
     /// Opt into the full right Touch sample, including the trigger.
     const RIGHT_CONTROLLER: bool = false;
+
+    /// Request EXT joint tracking with optional FB aim and pinch strengths.
+    const HAND_TRACKING: bool = false;
 
     /// Opt into Android hardware buffer import when supported by the XR device.
     const ANDROID_VIDEO: bool = false;
@@ -53,6 +64,9 @@ pub trait Application: Sized {
     /// Request a mono sRGB quad. Quad clients call Frame::projection before
     /// using eye targets. Projection-only clients acquire them automatically.
     const QUAD_EXTENT: Option<[u32; 2]> = None;
+
+    /// Request independent retained images. Slots after zero allocate on demand.
+    const MAX_PANELS: usize = 1;
 
     fn new(gpu: &Gpu<'_>) -> Self;
     /// Record layers. The runtime submits the commands when this returns.
@@ -67,10 +81,12 @@ pub struct Frame<'a> {
     /// Analog value in 0..=1, absent when disabled or inactive.
     pub right_trigger: Option<f32>,
     pub controller: Option<Controller>,
+    /// Left and right hands in LOCAL at predicted_display_time. Inactive,
+    /// unfocused and unsupported hands are always absent.
+    pub hands: [Option<HandState>; 2],
     passthrough: &'a mut bool,
     eyes: &'a mut runtime::Chain<2>,
-    screen: Option<&'a mut runtime::Chain<1>>,
-    quad: &'a mut Option<Quad>,
+    panels: &'a mut panels::Panels,
     encoder: &'a mut Option<wgpu::CommandEncoder>,
 }
 
@@ -99,24 +115,7 @@ impl Frame<'_> {
         dirty: bool,
         draw: impl FnOnce(&mut wgpu::CommandEncoder, &wgpu::TextureView),
     ) -> anyhow::Result<()> {
-        anyhow::ensure!(self.quad.is_none(), "Quad already submitted");
-        anyhow::ensure!(
-            !quad.over_projection || self.eyes.acquired(),
-            "Projection not acquired"
-        );
-        let screen = self
-            .screen
-            .as_mut()
-            .ok_or_else(|| anyhow::anyhow!("Quad not enabled"))?;
-        if dirty || screen.updates == 0 {
-            screen.acquire()?;
-            let encoder = self
-                .encoder
-                .get_or_insert_with(|| self.gpu.device.create_command_encoder(&Default::default()));
-            draw(encoder, &screen.views()[0]);
-        }
-        *self.quad = Some(quad);
-        Ok(())
+        self.panel(0, quad, 0., dirty, draw)
     }
 
     /// Record native rendering into both acquired views, e.g. an external

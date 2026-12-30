@@ -44,3 +44,9 @@
 ## M11、M12 空间合成接口
 保留 wgpu 31.0.1、单 Vulkan Device/Queue、原有 Application、Projection、Session 与帧循环。Application 可选声明 QUAD_EXTENT 和 PASSTHROUGH。Gpu 公布运行时验证过的 Quad 像素尺寸及 sRGB 格式，Frame::quad 接受 LOCAL 姿态、米制尺寸、脏标记与限时绘制回调。运行库负责尺寸和格式协商、获取等待、提交释放、GPU 同步与静态图像复用。按需组合 Projection、Quad，原有双眼应用无需迁移。
 Frame::set_passthrough 请求背景，默认关闭。查询 XR_FB_passthrough 扩展及系统能力，支持创建、启停、恢复和销毁，失败回退 VR。以透视、透明背景 Projection、Quad 的顺序合成，输入增加右摇杆按压。禁止原始相机访问。用原有示例、Release、Clippy、Look 真机日志及 MetaCam、Operator 核对实际图层和格式、静态复用、交互、MR 开关、VR180 切换恢复和资源释放。截图不证明光学质量或受隐私限制的环境画面。
+
+## Look M15–M18 运行库接口
+在 4b4e2b9 上保留 wgpu 31.0.1、原有示例和 API，所有应用图层共享一套 Vulkan Device、Queue、Session 与预测显示时间。M15 对 ANDROID_VIDEO 查询 OpenXR 扩展、实际交换链格式及可用色彩空间，记录当前输出契约。仅明确支持 HDR 传递函数的目标可称为原生 HDR，广色域/位深不足以证明。SDR 目标由媒体端在 GPU 映射。
+M16 Application::HAND_TRACKING 默认关闭。可选启用 XR_EXT_hand_tracking 及 XR_FB_hand_tracking_aim，验证系统能力，在 LOCAL 采集双手关节、有效性、Aim 和捏合。Frame::hands 左右顺序返回可选状态，丢失或失焦清除。保留原 Touch 输入，由应用统一仲裁、去抖和映射。
+M17/M18 Application::MAX_PANELS 默认一块。Gpu::panel_limit 和 cylinder 按设备尺寸、层数和扩展协商。Frame::panel 接收稳定槽号、Quad、水平弧度、脏标记及绘制回调。平面为零，曲面优先 XR_KHR_composition_layer_cylinder。无扩展时支持应用用 Projection 绘制保留 Canvas 曲面网格。支持 MR 背景、视频 Projection 与多窗组合，保持原生编码器独占及 GPU 提交同步，不新增设备或纹理复制。静态内容复用，Frame::release_panel 释放未用槽。沉浸式仅提交双眼视频。
+验收原示例 Release 和 Clippy，通过 Look 串行核对 Quest 3 实际色彩能力、手部创建与采样、输入恢复、双窗层数与命中、曲面与 MR 切换、静态复用、VR180 往返及销毁，保存日志与图像。分别报告 Operator 能力、合成序列与真实手部追踪。无 Root、授权或全局 SDK 变更，清理测试资源。
