@@ -37,7 +37,7 @@ pub fn run<A: Application>(app: AndroidApp, name: &str) -> Result<()> {
         &platform,
     )?;
     let system = instance.system(xr::FormFactor::HEAD_MOUNTED_DISPLAY)?;
-    let (dev, queue, binding) = gpu::connect(&instance, system, name)?;
+    let (dev, queue, binding) = gpu::connect(&instance, system, name, A::ANDROID_VIDEO)?;
     // The session and all child handles drop before the Vulkan device.
     let (session, mut waiter, mut stream) =
         unsafe { instance.create_session::<xr::Vulkan>(system, &binding)? };
